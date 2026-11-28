@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
-import { getProductById } from "../mock/asyncMock"
+import { getProductById } from "../services/products"
 import ItemDetail from "./ItemDetail"
 
 function ItemDetailContainer() {
@@ -20,7 +20,7 @@ function ItemDetailContainer() {
       try {
         // Number(id) convierte el texto "5" en el número 5.
         // La URL siempre entrega texto, pero los ids de tus productos son números.
-        const data = await getProductById(Number(id))
+        const data = await getProductById(id)
         setProduct(data)
       } catch (err) {
         setError(err.message)

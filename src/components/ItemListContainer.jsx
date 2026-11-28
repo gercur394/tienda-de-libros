@@ -1,31 +1,42 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
-import { getProducts } from "../mock/asyncMock"
+import { getProducts } from "../services/products"
 import ItemList from "./ItemList"
 
 function ItemListContainer({ greeting }) {
-  
   const { id } = useParams()
+
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     const cargarProductos = async () => {
-      setLoading(true)               // empieza una nueva carga
-      const data = await getProducts(id)
-      setItems(data)
-      setLoading(false)              // terminó la carga
+      setLoading(true)
+      setError(null)
+
+      try {
+        const data = await getProducts(id)
+        setItems(data)
+      } catch (err) {
+        // El detalle técnico va a la consola; al usuario se le muestra un mensaje claro
+        console.error(err)
+        setError("No pudimos cargar los libros. Intentá de nuevo en unos minutos.")
+      } finally {
+        setLoading(false)
+      }
     }
 
     cargarProductos()
-  }, [id]) // se vuelve a ejecutar cada vez que cambia el id de la URL
+  }, [id])
 
   let contenido
 
   if (loading) {
     contenido = <p>Cargando...</p>
+  } else if (error) {
+    contenido = <p>{error}</p>
   } else if (items.length === 0) {
-    // Caso nuevo: la carga terminó pero no hay libros para mostrar
     contenido = <p>No encontramos libros en esta categoría.</p>
   } else {
     contenido = <ItemList items={items} />
