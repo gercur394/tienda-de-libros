@@ -1,0 +1,117 @@
+/* Tarjeta contenedora de login, registro y checkout */
+.auth-form,
+.checkout {
+  max-width: 520px;
+  margin: 32px auto;
+  padding: 24px;
+  background-color: #fffaf5;
+  border: 1px solid #d9c7b8;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.auth-form h2,
+.checkout h2 {
+  margin-bottom: 16px;
+}
+
+.checkout h3 {
+  margin: 20px 0 8px;
+}
+
+/* Los formularios: campos apilados con espacio entre ellos */
+.auth-form form,
+.checkout form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* En el checkout, cada campo es un bloque con su etiqueta y su mensaje de error */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-form label,
+.checkout label {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.auth-form input,
+.checkout input,
+.checkout textarea {
+  padding: 10px;
+  border: 1px solid #d9c7b8;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 1rem;
+  font-family: inherit;   /* los campos no heredan la tipografía si no se pide */
+}
+
+.checkout textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Al hacer foco en un campo, se resalta con el color de la tienda */
+.auth-form input:focus,
+.checkout input:focus,
+.checkout textarea:focus {
+  outline: 2px solid brown;
+}
+
+/* Mensajes de error */
+.auth-error,
+.field-error {
+  color: #b00020;
+  font-size: 0.85rem;
+}
+
+/* Botones */
+.auth-form button,
+.checkout button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: brown;
+  color: #fffaf5;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Botón deshabilitado mientras se envía el formulario */
+.auth-form button:disabled,
+.checkout button:disabled {
+  background-color: #c9b8a8;
+  cursor: not-allowed;
+}
+
+/* El texto con el link de abajo ("¿No tenés cuenta?...") */
+.auth-form > p {
+  margin-top: 16px;
+}
+
+.auth-form a,
+.checkout a {
+  color: brown;
+  font-weight: bold;
+}
+
+/* Resumen de la compra */
+.checkout-summary {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkout-total {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: brown;
+}
