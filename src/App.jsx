@@ -5,9 +5,15 @@ import NotFound from "./components/NotFound"
 import ItemDetailContainer from "./components/ItemDetailContainer"
 import { CartProvider } from "./context/CartContext"
 import Cart from "./components/Cart"
+import { AuthProvider } from "./context/AuthContext"
+import AuthForm from "./components/AuthForm"
+import ProtectedRoute from "./components/ProtectedRoute"
+import Checkout from "./components/Checkout"
+
 
 function App() {
   return (
+   <AuthProvider>
    <CartProvider>
     <BrowserRouter>
       <Routes>
@@ -24,12 +30,20 @@ function App() {
           />
           <Route path="/cart" element={<Cart />}
           />
+          <Route path="/login" element={<AuthForm mode="login" />} 
+          />
+          <Route path="/register" element={<AuthForm mode="register" />} 
+          />
+          <Route element={<ProtectedRoute />}>
+          <Route path="/checkout" element={<Checkout />} />
+         </Route>
           <Route path="*" element={<NotFound />} 
           />
         </Route>
       </Routes>
     </BrowserRouter>
    </CartProvider> 
+   </AuthProvider>
   )
 }
 

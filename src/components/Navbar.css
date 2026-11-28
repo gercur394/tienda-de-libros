@@ -37,3 +37,31 @@
   color: inherit;
   text-decoration: none;
 }
+
+/* Zona derecha de la barra: usuario y carrito, en fila */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.navbar-user a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar-user button {
+  padding: 6px 12px;
+  border: 1px solid #fffaf5;
+  border-radius: 6px;
+  background-color: transparent;
+  color: inherit;
+  cursor: pointer;
+}

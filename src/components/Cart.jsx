@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useCart } from "../context/CartContext"
 import "./Cart.css"
 
@@ -6,6 +6,7 @@ function Cart() {
   // Abrimos la canilla y sacamos todo lo que esta vista necesita.
   // Los hooks siempre van ARRIBA, antes de cualquier return condicional.
   const { cart, removeItem, clear, totalPrice } = useCart()
+  const navigate = useNavigate()
 
   // CASO 1: carrito vacío. Hacemos un "return temprano":
   // si se cumple, el componente termina acá y no llega al resto del código.
@@ -51,7 +52,7 @@ function Cart() {
         {/* Acá no hace falta flecha: clear no recibe argumentos, se pasa tal cual */}
         <button onClick={clear}>Vaciar carrito</button>
         {/* Placeholder: por ahora no hace nada */}
-        <button>Finalizar compra</button>
+        <button onClick={() => navigate("/checkout")}>Finalizar compra</button>
       </div>
     </section>
   )
