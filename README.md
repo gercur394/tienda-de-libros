@@ -2,6 +2,10 @@
 
 Tienda de Libros es un e-commerce de libros desarrollado con React. El catálogo y las órdenes de compra se almacenan en Cloud Firestore, y el registro e inicio de sesión de usuarios se gestionan con Firebase Authentication.
 
+## Demo
+
+Aplicación desplegada en Vercel: https://tienda-de-libros.vercel.app/
+
 ## Tecnologías utilizadas
 
 - React y React Router (`react-router-dom`)
@@ -137,6 +141,7 @@ Guía para recorrer la aplicación y comprobar cada funcionalidad. Para probar, 
 | Checkout protegido | `src/components/ProtectedRoute.jsx`, ruta `/checkout` | Sin sesión, "Finalizar compra" en el carrito redirige al login, y tras ingresar se vuelve al checkout |
 | Carrito vacío en el checkout | `src/components/Checkout.jsx` | Con sesión y carrito vacío, entrar a `/checkout` redirige al catálogo |
 | Validación del formulario | `validate` en `Checkout.jsx` | Confirmar con campos vacíos o inválidos: se muestran errores y no se crea ninguna orden |
+| Control de stock | `ItemDetail.jsx`, `ItemCount.jsx` y `addItem` en `CartContext.jsx` | El contador permite elegir solo hasta el stock del libro menos lo que ya está en el carrito. Al agotarlo, el detalle muestra un aviso con un enlace al carrito. `addItem` también limita la cantidad al stock |
 | Generación de la orden | `src/services/orders.js` (`addDoc` con `serverTimestamp`) | Completar una compra: se muestra el ID de la orden, el carrito se vacía y aparece el documento en la colección `orders` |
 | El carrito no se vacía si falla | `try/catch` en `Checkout.jsx` | El `clear()` se ejecuta solo después de que la orden se creó correctamente |
 | Reglas de seguridad | `firestore.rules` | Sin autenticación, la creación de órdenes es rechazada. Se puede comprobar con el simulador de reglas de la consola de Firebase |
@@ -161,6 +166,19 @@ El carrito se guarda en memoria, por lo que se vacía al recargar la página.
 | `*` | Página 404 |
 
 `Layout` dibuja la `Navbar` (con el `CartWidget`) y un `Outlet`, por lo que la barra se ve en todas las rutas.
+
+## Limitaciones conocidas
+
+- El carrito se guarda en memoria, por lo que se vacía al recargar la página.
+- El stock no se descuenta en Firestore al confirmar una compra.
+
+## Despliegue en Vercel
+
+La aplicación se publica en Vercel desde la rama `main` del repositorio. Cada actualización de `main` genera un nuevo despliegue.
+
+- Las variables de entorno de Firebase (`VITE_FIREBASE_*`) están configuradas en el proyecto de Vercel.
+- `vercel.json` redirige todas las rutas a `index.html`, para que las rutas internas de React Router funcionen al recargar la página.
+- El dominio de Vercel está agregado a los dominios autorizados de Firebase Authentication.
 
 ## Estructura del proyecto
 
@@ -208,6 +226,7 @@ tienda-de-libros/
 ├── index.html
 ├── package-lock.json
 ├── package.json
+├── vercel.json 
 ├── README.md
 └── vite.config.js
 ```
