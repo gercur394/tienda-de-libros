@@ -11,6 +11,8 @@ import { auth } from "../firebase/config"
 const AuthContext = createContext()
 
 // La canilla: hook propio con la misma red de seguridad de siempre
+// El hook se exporta junto al Provider a propósito; la regla solo afecta al fast refresh en desarrollo.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext)
 
