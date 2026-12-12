@@ -50,6 +50,12 @@ function AuthForm({ mode }) {
   return (
     <section className="auth-form">
       <h2>{isLogin ? "Iniciar sesión" : "Crear cuenta"}</h2>
+      {/* location.state.from solo existe si nos mandó el guardia del checkout */}
+      {location.state?.from && (
+       <p className="auth-notice">
+        Iniciá sesión o creá una cuenta para continuar con tu compra. Tu carrito se conserva.
+       </p>
+)}
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="email">Email</label>
