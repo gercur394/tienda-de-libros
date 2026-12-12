@@ -1,25 +1,26 @@
 import { useState } from "react"
 import "./ItemCount.css"
 
-// Recibe por props:
-//  - stock: el máximo de unidades disponibles (viene del producto)
-//  - onAdd: una función a ejecutar cuando se presiona "Agregar al carrito"
 function ItemCount({ stock, onAdd }) {
-  // La cantidad elegida arranca en 0
   const [count, setCount] = useState(0)
 
   const increase = () => {
-    // Solo sube si todavía no se llegó al stock
     if (count < stock) {
       setCount(count + 1)
     }
   }
 
   const decrease = () => {
-    // Solo baja si todavía no se llegó a cero
     if (count > 0) {
       setCount(count - 1)
     }
+  }
+
+  // Después de agregar, el contador vuelve a 0: lo que ya se agregó pasó al carrito,
+  // y si no se reiniciara, podría quedar un número mayor al disponible.
+  const handleAdd = () => {
+    onAdd(count)
+    setCount(0)
   }
 
   return (
@@ -27,10 +28,12 @@ function ItemCount({ stock, onAdd }) {
       <div className="item-count-controls">
         <button onClick={decrease} disabled={count === 0}>-</button>
         <span>{count}</span>
-        <button onClick={increase} disabled={count === stock}>+</button>
+        {/* Cambió "===" por ">=": el stock disponible puede achicarse mientras el
+            contador ya tiene un valor, y con "===" podría pasarse de largo. */}
+        <button onClick={increase} disabled={count >= stock}>+</button>
       </div>
 
-      <button onClick={() => onAdd(count)} disabled={count === 0}>
+      <button onClick={handleAdd} disabled={count === 0}>
         Agregar al carrito
       </button>
     </div>

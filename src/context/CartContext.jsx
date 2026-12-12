@@ -2,7 +2,8 @@ import { createContext, useContext, useState } from "react"
 
 
 const CartContext = createContext()
-
+// El hook se exporta junto al Provider a propósito; la regla solo afecta al fast refresh en desarrollo.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useCart = () => {
   const context = useContext(CartContext)
 
@@ -29,12 +30,12 @@ export function CartProvider({ children }) {
         
         return prev.map((p) =>
           p.id === item.id
-            ? { ...p, quantity: p.quantity + quantity } 
+            ? { ...p, quantity: Math.min(p.quantity + quantity, item.stock) }
             : p                                    
         )
       }
 
-      return [...prev, { ...item, quantity }]
+      return [...prev, { ...item, quantity: Math.min(quantity, item.stock) }]
     })
   }
 
