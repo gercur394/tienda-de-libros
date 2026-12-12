@@ -4,6 +4,9 @@
     background-color: brown;
     align-items: center;
     padding: 40px; 
+    flex-wrap: wrap;        /* si no entra todo en una fila, pasa a la siguiente */
+    gap: 12px 24px;         /* 12px entre filas y 24px entre columnas */
+    color: #fffaf5;         /* texto claro sobre el marrón (antes heredaba negro) */
 }
 
 .titulo{
@@ -16,6 +19,7 @@
     gap: 30px;
     color: rgb(251, 251, 33);
     flex-wrap:wrap;
+    padding: 0;
 
 }
 
@@ -64,4 +68,30 @@
   background-color: transparent;
   color: inherit;
   cursor: pointer;
+}
+
+/* Un email largo se parte en lugar de salirse de la pantalla */
+.navbar-user span {
+  overflow-wrap: anywhere;
+}
+
+/* En pantallas angostas: nombre y usuario arriba, categorías debajo */
+@media (max-width: 800px) {
+  .navcss {
+    padding: 16px;        /* menos relleno que en escritorio */
+  }
+
+  .titulo {
+    order: 1;
+  }
+
+  .navbar-right {
+    order: 2;
+    margin-left: auto;    /* lo empuja hacia la derecha de la primera fila */
+  }
+
+  .lista {
+    order: 3;
+    flex-basis: 100%;     /* las categorías ocupan una fila completa, abajo */
+  }
 }
